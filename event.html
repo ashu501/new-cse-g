@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Event Registration</title>
+</head>
+<body>
+
+<h2>Student Event Registration Form</h2>
+
+<form name="myForm" onsubmit="return validateForm()">
+
+    Name:<br>
+    <input type="text" id="name"><br><br>
+
+    Email:<br>
+    <input type="text" id="email"><br><br>
+
+    Phone Number:<br>
+    <input type="text" id="phone"><br><br>
+
+    Event:
+    <select id="event">
+        <option value="">Select Event</option>
+        <option>Technical Quiz</option>
+        <option>Coding Contest</option>
+        <option>Paper Presentation</option>
+    </select><br><br>
+
+    <input type="submit" value="Register">
+
+</form>
+
+<script>
+function validateForm() {
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var phone = document.getElementById("phone").value;
+    var event = document.getElementById("event").value;
+
+    if (name == "") {
+        alert("Please enter your name.");
+        return false;
+    }
+
+    if (email == "") {
+        alert("Please enter your email.");
+        return false;
+    }
+
+    if (!email.includes("@")) {
+        alert("Enter a valid email.");
+        return false;
+    }
+
+    if (phone.length != 10) {
+        alert("Phone number must be 10 digits.");
+        return false;
+    }
+
+    if (event == "") {
+        alert("Please select an event.");
+        return false;
+    }
+
+    alert("Registration Successful!");
+    return true;
+}
+</script>
+
+</body>
+</html>
